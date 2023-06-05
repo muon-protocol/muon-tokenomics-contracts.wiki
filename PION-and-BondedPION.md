@@ -8,7 +8,7 @@ Muon staking aims to implement a system where NFT tokens can be staked, and rewa
 
 The Muon staking system is designed for Muon nodes that wish to actively participate in the Muon network. These nodes are responsible for crucial network maintenance tasks, such as running Muon apps and implementing the threshold signature scheme (TSS) to issue distributed signatures. For more in-depth information on Muon apps and the threshold signatures scheme, please refer to the [Muon website](https://dev.muon.net/) and the [Chainlink blog](https://blog.chain.link/threshold-signatures-in-chainlink/) respectively.
 
-The Muon staking system involves two tokens and three key modules. The main modules of the Muon staking system are as follows `MuonNodeStakingUpgradeableV2.sol`, `MuonNodeManager.sol`, and`tss_reward_oracle.js` which are discussed in detail [here]().
+The Muon staking system involves two tokens and three key modules. The main modules of the Muon staking system are as follows `MuonNodeStakingUpgradeableV2.sol`, `MuonNodeManager.sol`, and`tss_reward_oracle.js` which are discussed in detail [here](https://github.com/muon-protocol/muon-tokenomics-contracts/wiki/Staking-Contracts).
 
 The main modules of the Muon staking system are as follows:
 
