@@ -6,7 +6,7 @@ The Muon staking system is designed for Muon nodes that wish to actively partici
 
 ## Components
 
-The Muon staking system involves two tokens and three key modules. The two tokens used are `PION` and `BondedPION` (`bonPION`), which are discussed in detail [here]().
+The Muon staking system involves two tokens and three key modules. The two tokens used are `PION` and `BondedPION` (`bonPION`), which are discussed in detail [here](https://github.com/muon-protocol/muon-tokenomics-contracts/wiki/PION-and-BondedPION).
 
 The main modules of the Muon staking system are as follows:
 
