@@ -10,7 +10,10 @@ The system is made up two tokens and three essential modules:
 
 # Token and Bonded Token
 `Token` is the actual governance token of Muon and has market value; that is, it can be traded. When someone is about to run a node, this token should be locked in an NFT called `BondedToken`. The user can then stake the NFT to run a node and collect the rewards in `Token`. Node operators can claim their rewards and trade them. They can also unstake their NFTs but cannot unlock the underlying tokens and trade them until further notice.    
-In ALICE Testnet, Pioneer canary network and Muon Mainnet, these two tokens are inherited and corresponding tokens with the name of the network are created.
+
+The system is intentionally designed to encapsulate the `Token` in the `BondedToken` and use the `BondedToken` for staking instead of the `Token` to ensure the security of the `Token` and its market is independent of the staking contract. Minting of the `Token` is also limited and the staking contract does not directly call it, but it only distributes tokens that a minter contract with a pre-defined weekly amount creates.
+
+In ALICE Testnet, Pioneer canary network and Muon Mainnet, these two tokens are inherited and corresponding tokens with the network's name are created.
 
 ## Token
 `Token` is an `ERC20Upgradeable` contract that allows the owner to pause and unpause it. When `Token` is locked as the underlying asset of `BondedToken` NFT,  it is burned upon approval.
