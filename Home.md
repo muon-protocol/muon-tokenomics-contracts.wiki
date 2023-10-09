@@ -2,10 +2,17 @@
 The Muon staking system is used for adding nodes to the Muon oracle network. The nodes are responsible for processing the requests sent to the [Muon apps](https://dev.muon.net/) and returning the response with a [threshold signature](https://github.com/muon-protocol/muon-threshold-signature).
 
 The system is made up two tokens and three essential modules: 
- - [Token and Bonded Token](#token-and-bonded-token)
- - [Staking Contract](#staking-contract)
- - [Node Manager](#node-manager)
- - [Rewarding Oracle](#rewarding-oracle)
+- [Overview](#overview)
+- [Token and Bonded Token](#token-and-bonded-token)
+  - [Token](#token)
+  - [BondedToken](#bondedtoken)
+- [Staking Contract](#staking-contract)
+  - [Attributes](#attributes)
+  - [Modifiers and View Functions](#modifiers-and-view-functions)
+  - [Functions](#functions)
+- [Booster](#booster)
+- [Node Manager](#node-manager)
+- [Rewarding Oracle](#rewarding-oracle)
 
 
 # Token and Bonded Token
@@ -97,6 +104,12 @@ To stake a `BondedToken`, follow these steps after registering a Muon node on th
 It is important to note that for the time being the transferring of the NFTs is disabled except to/from the addresses listed in the `transferWhitelist`. This is  done so that the NFTs are not traded but can be staked, unstaked, minted or burned.  
 
 `BondedToken` allows users to merge two NFTs. In this scenario, the source NFT is burned, and the destination NFT will represent the combined underlying locked tokens. `BondedToken` also facilitates the splitting of an NFT into two separate ones. This process involves issuing a new NFT and transferring a portion of the locked tokens, determined by the user, to underlie the new NFT.
+
+# Booster
+
+In addition to the staking contract, we have implemented a specific contract called `booster.sol` that allows users to multiply their staked `Token` amount. Within this contract, there is a crucial attribute named `boostValue` that determines the multiplier applied to each user's staked amount.
+
+Consider a scenario where a user has already locked $100 worth of `Token`. In this case, the user can provide the booster with up to $100 worth of USDC. The contract will then mint up to $100 worth of `Token` and add it as liquidity to the `Token-USDC` pool. As a reward, it will mint twice the amount of `Token` that the user added to the pool (if `boostValue` is set to 2) and lock it for the user.
 
 # Node Manager
 
