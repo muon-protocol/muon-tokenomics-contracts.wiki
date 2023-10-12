@@ -2,7 +2,6 @@
 The Muon staking system is used for adding nodes to the Muon oracle network. The nodes are responsible for processing the requests sent to the [Muon apps](https://dev.muon.net/) and returning the response with a [threshold signature](https://github.com/muon-protocol/muon-threshold-signature).
 
 The system is made up of two tokens and four essential modules: 
-- [Overview](#overview)
 - [Token and Bonded Token](#token-and-bonded-token)
   - [Token](#token)
   - [BondedToken](#bondedtoken)
