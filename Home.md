@@ -117,9 +117,9 @@ It's important to note that, for the time being, the transfer of NFTs is disable
 
 # Booster
 
-In addition to the staking contract, we have implemented a specific contract called `booster.sol` that allows users to multiply their staked `Token` amount. Within this contract, there is a crucial attribute named `boostValue` that determines the multiplier applied to each user's staked amount.
+In addition to the staking contract, we've implemented a distinct contract named `booster.sol`. This contract allows users to amplify the amount of their staked `Token`. Within this contract, an attribute called `boostValue` is responsible for determining the multiplier applied to each user's staked sum.
 
-Consider a scenario where a user has already locked $100 worth of `Token`. In this case, the user can provide the booster with up to $100 worth of USDC. The contract will then mint up to $100 worth of `Token` and add it as liquidity to the `Token-USDC` pool. As a reward, it will mint twice the amount of `Token` that the user added to the pool (if `boostValue` is set to 2) and lock it for the user.
+Imagine a scenario where a user has already staked $100 worth of `Token`. In this case, the user can provide the booster with up to $100 worth of USDC. Upon doing so, the contract transfers the USDC to the `treasury`. In return, it mints double the amount of `Token` that the user provides, given that the `boostValue` is set to 2, and subsequently locks it for the user. It's important to highlight that the contract compares the on-chain price of the `Token` with the price declared by the oracle (which is signed). If there's a discrepancy between these two prices, the transaction is fails.
 
 # Node Manager
 
